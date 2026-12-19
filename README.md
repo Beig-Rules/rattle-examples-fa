@@ -69,3 +69,6 @@ Rattle زبان تازه‌ی Anthropic است: شبیه Rust، ولی برای 
 
 © 2026 [Beig-Rules](https://github.com/Beig-Rules) — follow for more Persian/RTL and local-first tools ⭐
 © ۲۰۲۶ [Beig-Rules](https://github.com/Beig-Rules) — برای ابزارهای فارسی/RTL بیشتر فالو کنید ⭐
+
+
+📚 **Full A-to-Z guide:** [awesome-rattle](https://github.com/Beig-Rules/awesome-rattle) — 12 chapters on Rattle contracts, proofs, AnTT, use cases and project ideas (EN + فارسی).
