@@ -8,13 +8,13 @@
 
 > [!WARNING]
 > **Honest status.** Rattle is a research preview: not maintained, not security
-> audited, x86-64 Linux only, no release binaries. Bootstrapping its compiler
-> takes 4–6 hours on 12 cores with 32 GiB of memory — more than our machine
-> has — so **these examples were not compiled or proved by us**. Their syntax
-> follows upstream's own guide and agent skill at commit `3237c1496bb7`
-> (17 Dec 2026), and every pattern is traced to its upstream source in each
-> example's README. If you have a machine that can build Rattle, building
-> these and reporting the open goals is the most valuable contribution here.
+> audited, x86-64 Linux only, and upstream publishes no binaries (bootstrapping
+> takes 4–6 hours on 12 cores with 32 GiB). On 2026-12-19 **all four examples
+> were compiled and proved** (`--proved`, verdict + exit 7) on a 4-core/7 GiB
+> VM using the unofficial [rattleup](https://github.com/mikamika06/rattleup)
+> prebuilt toolchain (upstream commit `3237c1496bb7`, checksums verified;
+> compiler binary itself unverified, library proofs taken on trust from that
+> build). Full log: [research/compile-log.md](research/compile-log.md).
 
 Rattle looks like Rust, but functions carry `requires` / `ensures` contracts
 written in AnTT, a proof assistant. The compiler turns contracts into proof
@@ -30,30 +30,30 @@ examples keep the code tiny so the contract is the interesting part.
 | 03 | [Persian digit conversion](examples/03-fa-digit) | Codepoint ranges pinned on both sides |
 | 04 | [Jalali leap year](examples/04-jalali-leap) | Calendar rule as a spec function (1403 leap, 1404 not) |
 
-Each example is a crate in upstream's layout: `src/lib.rt` (code + contracts),
+Each example is a crate: `src/main.rt` (contract functions + a test `main` that exits 7),
 `specs/Lib.antt` (the mathematical vocabulary), `proofs/` (tactic + invariants),
 `BUILD.bazel`.
 
-## Building (on a suitable machine)
+## Building & proving (the easy way: rattleup)
 
-You need x86-64 Linux with AVX2, 16 GiB of memory to use the compiler and
-32 GiB + rustup to bootstrap it, gcc, and Bazelisk installed as `bazel`.
-Upstream's exact commands:
-
-```sh
-git clone https://github.com/anthropics/rattle
-cd rattle/rattle
-(cd ../antt && rustup target add x86_64-unknown-linux-musl)
-./bootstrap.sh        # 4-6 hours on 12 cores; result in build/rattle
-```
-
-Then clone this repo next to it, adjust the `local_path_override` path in
-`MODULE.bazel` if needed, and build an example (building also verifies it):
+On x86-64 Linux with AVX2, the unofficial
+[rattleup](https://github.com/mikamika06/rattleup) release packages a prebuilt
+compiler + recorded library proofs, so no 32 GiB bootstrap is needed:
 
 ```sh
-bazel build //examples/01-saturating-add:saturating_add
-bazel run //examples/02-binary-search:binary_search.dev   # incremental checking
+curl -fsSL https://raw.githubusercontent.com/mikamika06/rattleup/main/install.sh | sh
+export PATH="$HOME/.rattle/bin:$PATH"
+rattle-run --proved examples/01-saturating-add
+rattle-run --proved --name binary_search examples/02-binary-search
+rattle-run --proved examples/03-fa-digit
+rattle-run --proved examples/04-jalali-leap
+# each prints nothing and exits 7: proved, and the test in main passed
 ```
+
+(The `| sh` installer verifies the archive checksum; we downloaded and
+checked it manually instead — see [research/compile-log.md](research/compile-log.md).
+Bootstrapping from upstream source remains the from-scratch route:
+`anthropics/rattle`, `rattle/bootstrap.sh`, 4–6 hours on 12 cores / 32 GiB.)
 
 ## مثال‌ها به فارسی
 
@@ -69,6 +69,3 @@ Rattle زبان تازه‌ی Anthropic است: شبیه Rust، ولی برای 
 
 © 2026 [Beig-Rules](https://github.com/Beig-Rules) — follow for more Persian/RTL and local-first tools ⭐
 © ۲۰۲۶ [Beig-Rules](https://github.com/Beig-Rules) — برای ابزارهای فارسی/RTL بیشتر فالو کنید ⭐
-
-
-📚 **Full A-to-Z guide:** [awesome-rattle — Rattle programming language guide (contracts, AnTT proofs, EN/FA)](https://github.com/Beig-Rules/awesome-rattle) — 12 chapters on Rattle contracts, proofs, AnTT, use cases and project ideas (EN + فارسی).
