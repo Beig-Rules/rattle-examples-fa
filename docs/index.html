@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattle by Example — مثال‌های Rattle</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--ink:#e6edf3;--muted:#9aa7b4;--gold:#d4af69;--accent:#7ee787}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.9}
+.wrap{max-width:960px;margin:0 auto;padding:48px 20px}
+h1{font-size:2.2rem;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}
+.warn{border:1px solid var(--gold);background:rgba(212,175,105,.08);border-radius:12px;padding:16px 20px;margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{margin:0 0 6px;font-size:1.25rem}.card p{color:var(--muted);margin:6px 0}
+pre{direction:ltr;text-align:left;background:#010409;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:.85rem;line-height:1.6}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.btn{border:1px solid var(--line);border-radius:999px;padding:10px 22px;color:var(--ink);background:var(--panel)}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🐍 مثال‌های Rattle</h1>
+<p class="sub">زبان اثبات‌پذیر Anthropic — شبیه Rust، با قرارداد و اثبات ریاضی. چهار مثال کوچک با توضیح فارسی و انگلیسی.</p>
+<div class="btns">
+<a class="btn gold" href="https://github.com/Beig-Rules">Follow @Beig-Rules</a>
+<a class="btn" href="https://github.com/Beig-Rules/rattle-examples-fa">⭐ Star on GitHub</a>
+<a class="btn" href="https://github.com/anthropics/rattle">Rattle upstream</a>
+</div>
+<div class="warn">⚠️ <b>وضعیت صادقانه:</b> Rattle نسخه‌ی پژوهشی است و کامپایلرش برای ساخته‌شدن ۳۲ گیگ رم می‌خواهد؛ روی ماشین ما ساخته نشده، پس این مثال‌ها هنوز کامپایل و اثبات نشده‌اند. سینتکس از گاید و اسکیل رسمی خود پروژه برداشته شده است.</div>
+<div class="grid">
+<div class="card"><h2>۰۱ — جمع اشباعی</h2><p>سرریز به‌جای دورزدن، روی سقف u32 می‌ایستد؛ نتیجه برابر مدل ریاضی است.</p>
+<pre>#[total]
+pub fn saturating_add(x: u32, y: u32) -&gt; u32
+    ensures { result ≡ specs.sat_add x y }</pre>
+<p><a href="https://github.com/Beig-Rules/rattle-examples-fa/tree/main/examples/01-saturating-add">مشاهده‌ی مثال ←</a></p></div>
+<div class="card"><h2>۰۲ — جستجوی دودویی</h2><p>پیش‌شرط مرتب بودن؛ شاخص برگشتی واقعاً کلید را دارد.</p>
+<pre>requires { specs.sorted items.now }
+ensures hit { (i : ℕ) → result ≡ Some i
+    → item_at items.now i ≡ Some key }</pre>
+<p><a href="https://github.com/Beig-Rules/rattle-examples-fa/tree/main/examples/02-binary-search">مشاهده‌ی مثال ←</a></p></div>
+<div class="card"><h2>۰۳ — تبدیل رقم فارسی</h2><p>بازه‌ی رقم‌ها در هر دو طرف قفل شده؛ حرف فارسی هرگز اشتباهی وارد نمی‌شود.</p>
+<pre>requires { 48 ≤ c × c ≤ 57 }
+ensures { result ≡ c + 1728 }</pre>
+<p><a href="https://github.com/Beig-Rules/rattle-examples-fa/tree/main/examples/03-fa-digit">مشاهده‌ی مثال ←</a></p></div>
+<div class="card"><h2>۰۴ — سال کبیسه‌ی جلالی</h2><p>قاعده‌ی چرخه‌ی ۳۳ ساله به‌صورت مدل ریاضی؛ ۱۴۰۳ کبیسه، ۱۴۰۴ نه.</p>
+<pre>ensures { result ≡ specs.is_leap year }
+match year % 33 {
+  1 | 5 | 9 | 13 | 17 | 22 | 26 | 30 =&gt; true,</pre>
+<p><a href="https://github.com/Beig-Rules/rattle-examples-fa/tree/main/examples/04-jalali-leap">مشاهده‌ی مثال ←</a></p></div>
+</div>
+<footer>© 2026 <a href="https://github.com/Beig-Rules">Beig-Rules</a> — برای ابزارهای فارسی/RTL بیشتر فالو کنید ⭐</footer>
+</div>
+</body>
+</html>
